@@ -1,0 +1,14 @@
+-- Migration: Create destinations table
+CREATE TABLE IF NOT EXISTS destinations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  description TEXT,
+  location VARCHAR(255),
+  image_url VARCHAR(500),
+  price_per_person DECIMAL(10, 2) NOT NULL,
+  category VARCHAR(100),
+  rating DECIMAL(3, 2) DEFAULT 0.00,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
